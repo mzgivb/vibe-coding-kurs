@@ -271,9 +271,9 @@ selbst Werkzeuge zu bauen**, die dir Arbeit abnehmen. Die drei Kernbotschaften z
 
 > Abhaken speichert direkt in dieser Datei. In **MindGraph Notes** erscheinen diese Aufgaben automatisch im **Tasks**-Widget und am Fälligkeitstag im **Focus**. Übersicht & Kursfahrplan: [Aufgaben.md](../Aufgaben.md).
 
-- [ ] Lege den Skill `korrektur-helfer` als `SKILL.md` an und starte opencode neu #kurs/modul-8 (@[[2026-07-13]])
-- [ ] 🎓 Teste den Skill mit einem **anonymisierten/erfundenen** Beispieltext #kurs/modul-8 (@[[2026-07-13]])
-- [ ] 🎓 Passe die Kriterien in der `SKILL.md` an dein Fach an und teste erneut #kurs/modul-8 (@[[2026-07-13]])
+- [ ] Lege den Skill `korrektur-helfer` als `SKILL.md` an und starte opencode neu #kurs/modul-8 (@[[2026-12-21]])
+- [ ] 🎓 Teste den Skill mit einem **anonymisierten/erfundenen** Beispieltext #kurs/modul-8 (@[[2026-12-21]])
+- [ ] 🎓 Passe die Kriterien in der `SKILL.md` an dein Fach an und teste erneut #kurs/modul-8 (@[[2026-12-21]])
 
 ---
 
