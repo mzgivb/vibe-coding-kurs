@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 ================================================================
- Installations-Skript: opencode fuer Windows 11
+ Installations-Skript: opencode 2 fuer Windows 11
  Vibe Coding Kurs - Medienzentrum Giessen-Vogelsberg
 ================================================================
 
@@ -11,10 +11,10 @@
       einem Rechte-Fehler). PowerShell 7 wird bei Bedarf per winget installiert.
    2. Prueft, ob das Terminal als Administrator laeuft (Pflicht!)
    3. Installiert Node.js LTS (per winget), falls noch nicht vorhanden
-   4. Installiert opencode (per npm)
+   4. Installiert opencode 2 (per npm, Paket @opencode/cli)
    5. Prueft die Installation
-   6. Optional (-Offline): legt die Ollama-Konfiguration fuer den
-      Offline-Weg an
+   6. Optional (-Offline): laedt das lokale Ollama-Modell und legt die
+      16k-Variante an (opencode 2 findet Ollama automatisch)
 
  So startest du das Skript:
    1. Terminal ALS ADMINISTRATOR oeffnen
@@ -148,7 +148,7 @@ if (Get-Command opencode -ErrorAction SilentlyContinue) {
 }
 else {
     Write-Info "Installiere opencode per npm..."
-    npm install -g opencode-ai
+    npm install -g @opencode/cli
     Update-SessionPath
     Write-Ok "opencode installiert"
 }
@@ -175,41 +175,14 @@ if ($Offline) {
     else {
         Write-Info "Lade lokales Modell qwen2.5-coder:3b (ca. 1,9 GB - bitte Geduld)..."
         ollama pull qwen2.5-coder:3b
-        # 16k-Variante: noetig, damit opencode ganze Dateien bearbeiten kann
-        ollama cp qwen2.5-coder:3b qwen2.5-coder:3b-16k 2>$null
+        # 16k-Variante: noetig, damit opencode ganze Dateien bearbeiten kann.
+        # Ein Modelfile mit groesserem Kontextfenster anlegen und daraus das Modell bauen.
+        $modelfile = Join-Path $env:TEMP "Modelfile-qwen-16k"
+        Set-Content -Path $modelfile -Value "FROM qwen2.5-coder:3b`nPARAMETER num_ctx 16384" -Encoding ASCII
+        ollama create qwen2.5-coder:3b-16k -f $modelfile
+        Remove-Item $modelfile -ErrorAction SilentlyContinue
         Write-Ok "Modell inkl. 16k-Variante bereit"
-
-        $configDir  = Join-Path $HOME ".config\opencode"
-        $configFile = Join-Path $configDir "opencode.json"
-        if (-not (Test-Path $configDir)) {
-            New-Item -ItemType Directory -Force -Path $configDir | Out-Null
-        }
-        if (-not (Test-Path $configFile)) {
-            $config = @'
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (local)",
-      "options": {
-        "baseURL": "http://localhost:11434/v1"
-      },
-      "models": {
-        "qwen2.5-coder:3b-16k": {
-          "name": "Qwen 2.5 Coder 3b (16k)"
-        }
-      }
-    }
-  }
-}
-'@
-            Set-Content -Path $configFile -Value $config -Encoding UTF8
-            Write-Ok "opencode-Konfiguration angelegt: $configFile"
-        }
-        else {
-            Write-Info "opencode-Konfiguration existiert bereits - uebersprungen"
-        }
+        Write-Info "opencode 2 findet Ollama automatisch - eine Konfigurationsdatei ist nicht noetig."
     }
 }
 
@@ -236,10 +209,11 @@ Write-Host ""
 Write-Host "  3. opencode starten:"
 Write-Host "       opencode"
 Write-Host ""
-Write-Host "DeepSeek V4 Flash Free (empfohlen - Cloud, kein lokales Modell noetig):" -ForegroundColor Yellow
-Write-Host "    In opencode:  /connect  ->  OpenCode Zen auswaehlen"
-Write-Host "    Browser oeffnet opencode.ai/auth -> registrieren -> API-Key kopieren"
-Write-Host "    API-Key in opencode einfuegen  ->  /models  ->  DeepSeek V4 Flash Free"
+Write-Host "DeepSeek V4.1 Flash Free (empfohlen - Cloud, kein lokales Modell noetig):" -ForegroundColor Yellow
+Write-Host "    Im Browser: opencode.ai/console -> Konto anlegen -> API-Key kopieren"
+Write-Host "    In opencode:  /connect  ->  OpenCode auswaehlen -> API-Key einfuegen"
+Write-Host "    Dann:  /models  ->  DeepSeek V4.1 Flash Free"
+Write-Host "    Beenden:  Strg+C"
 Write-Host ""
 if ($Offline) {
     Write-Host "Offline-Weg (ohne Internet):" -ForegroundColor Yellow

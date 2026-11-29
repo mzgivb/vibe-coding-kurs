@@ -145,7 +145,7 @@ Kriterien jederzeit selbst anpassen.
 
 ### Schritt 2 – opencode neu starten
 
-Damit ein **neuer** Skill erkannt wird, beende opencode (`/exit`) und starte es neu. Neue oder
+Damit ein **neuer** Skill erkannt wird, beende opencode (`Strg+C`) und starte es neu. Neue oder
 geänderte Skills werden erst nach einem Neustart geladen.
 
 ### Schritt 3 – Den Skill anwenden
@@ -183,7 +183,7 @@ angewandt.
 > anpasst – nie als automatische Bewertung.
 
 > 🎓 **Modell-Hinweis.** Skills funktionieren am zuverlässigsten mit **leistungsfähigen Modellen**
-> (Weg A: DeepSeek V4 Flash Free). Sehr kleine lokale Modelle (Weg B, z. B. das 3b-Modell)
+> (Weg A: DeepSeek V4.1 Flash Free). Sehr kleine lokale Modelle (Weg B, z. B. das 3b-Modell)
 > ziehen Skills nicht immer von selbst – dann den Skill manuell aufrufen oder ein größeres Modell
 > verwenden.
 
@@ -226,7 +226,7 @@ die Datei heißt immer **`SKILL.md`**.
 <summary>Lösung</summary>
 
 Der **Neustart**: Neue oder geänderte Skills werden erst geladen, wenn du opencode beendest
-(`/exit`) und neu startest.
+(`Strg+C`) und neu startest.
 
 </details>
 
