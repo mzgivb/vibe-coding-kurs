@@ -69,11 +69,17 @@ print_info "opencode 2 findet Ollama automatisch – eine Konfigurationsdatei is
 
 # ----- MindGraph Notes installieren (Live-Demo-App) -------------------------
 print_step "MindGraph Notes installieren (Demo-App für die Fortbildung)"
+# Neueste Version von GitHub ermitteln; ohne Antwort die zuletzt geprüfte Version nehmen
+MG_VERSION="$(curl -fsSL https://api.github.com/repos/bydb/mindgraph-notes/releases/latest 2>/dev/null \
+    | grep -m1 '"tag_name"' | sed -E 's/.*"v?([^"]+)".*/\1/' || true)"
+MG_VERSION="${MG_VERSION:-1.4.12}"
+MG_ARCH="$(dpkg --print-architecture)"   # amd64 oder arm64
 MG_DEB="/tmp/mindgraph-notes.deb"
-curl -sL -o "$MG_DEB" "https://github.com/bydb/mindgraph-notes/releases/download/v0.7.26-beta/mindgraph-notes_0.7.26-beta_amd64.deb"
+print_info "Lade MindGraph Notes ${MG_VERSION} (${MG_ARCH})"
+curl -fsSL -o "$MG_DEB" "https://github.com/bydb/mindgraph-notes/releases/download/v${MG_VERSION}/mindgraph-notes_${MG_VERSION}_${MG_ARCH}.deb"
 sudo dpkg -i "$MG_DEB" 2>/dev/null || sudo apt install -y -f
 rm -f "$MG_DEB"
-print_ok "MindGraph Notes installiert"
+print_ok "MindGraph Notes ${MG_VERSION} installiert"
 
 # ----- Demo-Projekt-Verzeichnis anlegen -------------------------------------
 DEMO_DIR="$HOME/vibe-coding-demo"
