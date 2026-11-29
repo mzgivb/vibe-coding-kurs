@@ -176,10 +176,10 @@ zusammenarbeitenden Teilen besteht – das erhöht die Anforderungen an Sicherhe
 
 > Abhaken speichert direkt in dieser Datei. In **MindGraph Notes** erscheinen diese Aufgaben automatisch im **Tasks**-Widget und am Fälligkeitstag im **Focus**. Übersicht & Kursfahrplan: [Aufgaben.md](../Aufgaben.md).
 
-- [ ] Starte die Notiz-App (`npm install && npm start`) #kurs/modul-5 (@[[2026-07-06]])
-- [ ] Verstehens-Check: Rate, welche Dateien sich für die Suche ändern müssen, und lass es dir erklären #kurs/modul-5 (@[[2026-07-06]])
-- [ ] Ergänze per Vibe Coding eine Suchfunktion über der Notizliste #kurs/modul-5 (@[[2026-07-06]])
-- [ ] Mach die Suche case-insensitive und teste sie erneut #kurs/modul-5 (@[[2026-07-06]])
+- [ ] Starte die Notiz-App (`npm install && npm start`) #kurs/modul-5 (@[[2026-12-11]])
+- [ ] Verstehens-Check: Rate, welche Dateien sich für die Suche ändern müssen, und lass es dir erklären #kurs/modul-5 (@[[2026-12-11]])
+- [ ] Ergänze per Vibe Coding eine Suchfunktion über der Notizliste #kurs/modul-5 (@[[2026-12-11]])
+- [ ] Mach die Suche case-insensitive und teste sie erneut #kurs/modul-5 (@[[2026-12-11]])
 
 ---
 

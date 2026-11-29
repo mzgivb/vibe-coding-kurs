@@ -150,8 +150,8 @@ Rechner nicht und gehen nicht an einen Cloud-Anbieter.
 
 > Abhaken speichert direkt in dieser Datei. In **MindGraph Notes** erscheinen diese Aufgaben automatisch im **Tasks**-Widget und am Fälligkeitstag im **Focus**. Übersicht & Kursfahrplan: [Aufgaben.md](../Aufgaben.md).
 
-- [ ] Lass dir von zwei KIs ein Passwort-Skript geben und vergleiche sie #kurs/modul-6 (@[[2026-07-08]])
-- [ ] Gehe die Sicherheits-Checkliste für eines deiner Projekte durch #kurs/modul-6 (@[[2026-07-08]])
+- [ ] Lass dir von zwei KIs ein Passwort-Skript geben und vergleiche sie #kurs/modul-6 (@[[2026-12-15]])
+- [ ] Gehe die Sicherheits-Checkliste für eines deiner Projekte durch #kurs/modul-6 (@[[2026-12-15]])
 
 ---
 

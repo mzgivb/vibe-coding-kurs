@@ -311,8 +311,8 @@ zu bearbeiten. Mit zu kleinem Kontext „bearbeitet opencode keine Dateien". Die
 
 > Abhaken speichert direkt in dieser Datei. In **MindGraph Notes** erscheinen diese Aufgaben automatisch im **Tasks**-Widget und am Fälligkeitstag im **Focus**. Übersicht & Kursfahrplan: [Aufgaben.md](../Aufgaben.md).
 
-- [ ] Wähle deinen Werkzeug-Weg (0, A oder B) und richte ihn ein #kurs/modul-2 (@[[2026-06-26]])
-- [ ] Stelle die erste Aufgabe und erzeuge `hallo.html`, öffne sie im Browser #kurs/modul-2 (@[[2026-06-26]])
+- [ ] Wähle deinen Werkzeug-Weg (0, A oder B) und richte ihn ein #kurs/modul-2 (@[[2026-12-03]])
+- [ ] Stelle die erste Aufgabe und erzeuge `hallo.html`, öffne sie im Browser #kurs/modul-2 (@[[2026-12-03]])
 
 ---
 

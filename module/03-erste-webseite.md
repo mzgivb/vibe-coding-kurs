@@ -230,10 +230,10 @@ verstanden hast (und was nicht).
 
 > Abhaken speichert direkt in dieser Datei. In **MindGraph Notes** erscheinen diese Aufgaben automatisch im **Tasks**-Widget und am Fälligkeitstag im **Focus**. Übersicht & Kursfahrplan: [Aufgaben.md](../Aufgaben.md).
 
-- [ ] Baue per Prompt eine To-do-Liste und öffne sie im Browser #kurs/modul-3 (@[[2026-06-30]])
-- [ ] Verstehens-Check: Formuliere deine Erwartung und lass dir erklären, was beim Anklicken passiert #kurs/modul-3 (@[[2026-06-30]])
-- [ ] Steuere zweimal nach: erledigte Aufgaben ausblenden + Layout responsiv machen #kurs/modul-3 (@[[2026-06-30]])
-- [ ] (Optional) Baue die Quiz-Seite und vergleiche sie mit `beispiele/webseite/` #kurs/modul-3 (@[[2026-06-30]])
+- [ ] Baue per Prompt eine To-do-Liste und öffne sie im Browser #kurs/modul-3 (@[[2026-12-07]])
+- [ ] Verstehens-Check: Formuliere deine Erwartung und lass dir erklären, was beim Anklicken passiert #kurs/modul-3 (@[[2026-12-07]])
+- [ ] Steuere zweimal nach: erledigte Aufgaben ausblenden + Layout responsiv machen #kurs/modul-3 (@[[2026-12-07]])
+- [ ] (Optional) Baue die Quiz-Seite und vergleiche sie mit `beispiele/webseite/` #kurs/modul-3 (@[[2026-12-07]])
 
 ---
 

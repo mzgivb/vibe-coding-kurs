@@ -198,10 +198,10 @@ es mit den Dateien macht – und zuerst in einem Test-Ordner ausprobieren.
 
 > Abhaken speichert direkt in dieser Datei. In **MindGraph Notes** erscheinen diese Aufgaben automatisch im **Tasks**-Widget und am Fälligkeitstag im **Focus**. Übersicht & Kursfahrplan: [Aufgaben.md](../Aufgaben.md).
 
-- [ ] Lege einen Test-Ordner mit ein paar `.txt`-Dateien an (sicherer Spielplatz) #kurs/modul-4 (@[[2026-07-02]])
-- [ ] Lass dir `umbenennen.py` schreiben und **erklären**, bevor du es startest (Verstehens-Check) #kurs/modul-4 (@[[2026-07-02]])
-- [ ] Führe das Skript im Test-Ordner aus und prüfe das Ergebnis #kurs/modul-4 (@[[2026-07-02]])
-- [ ] Verbessere das Skript: Zielordner beim Start angeben können #kurs/modul-4 (@[[2026-07-02]])
+- [ ] Lege einen Test-Ordner mit ein paar `.txt`-Dateien an (sicherer Spielplatz) #kurs/modul-4 (@[[2026-12-09]])
+- [ ] Lass dir `umbenennen.py` schreiben und **erklären**, bevor du es startest (Verstehens-Check) #kurs/modul-4 (@[[2026-12-09]])
+- [ ] Führe das Skript im Test-Ordner aus und prüfe das Ergebnis #kurs/modul-4 (@[[2026-12-09]])
+- [ ] Verbessere das Skript: Zielordner beim Start angeben können #kurs/modul-4 (@[[2026-12-09]])
 
 ---
 
