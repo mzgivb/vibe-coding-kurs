@@ -108,8 +108,8 @@ Du musst die Module nicht stur der Reihe nach durcharbeiten – wähle den Pfad,
 Alles Weitere – welches KI-Werkzeug, wie du es installierst – klärt **[Modul 2](module/02-werkzeug-einrichten.md)**.
 
 > 🚀 **Schnellstart ohne Installation:** Wenn du sofort loslegen willst, brauchst du nur einen
-> Chat-KI-Zugang im Browser (z. B. ChatGPT, Claude oder Gemini). Wie das geht, steht in Modul 2
-> unter „Weg 0".
+> Chat-KI-Zugang im Browser – in der Schule am besten **AIS.chat**, das für Lehrkräfte kostenlos
+> ist. Wie das geht, steht in Modul 2 unter „Weg 0".
 
 ---
 

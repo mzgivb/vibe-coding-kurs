@@ -23,8 +23,8 @@ Es gibt nicht *das eine* Vibe-Coding-Werkzeug. Wähle den Weg, der zu dir passt:
 
 | Weg | Was? | Installation? | Internet? | Gut für |
 |---|---|---|---|---|
-| **Weg 0** | Chat-KI im Browser | keine | ja | sofort starten, jüngere Lernende |
-| **Weg A** | opencode + DeepSeek V4 (Cloud) | etwas | ja | der empfohlene Hauptweg |
+| **Weg 0** | AIS.chat (oder eine andere Chat-KI) im Browser | keine | ja | sofort starten, jüngere Lernende |
+| **Weg A** | opencode + DeepSeek V4.1 Flash Free (Cloud) | etwas | ja | der empfohlene Hauptweg |
 | **Weg B** | opencode + Ollama (lokal) | mehr | **nein** | Offline, Datenschutz |
 
 > 💡 **Tipp:** Wenn du unsicher bist, starte mit **Weg 0**. Du kannst jederzeit später auf
@@ -34,12 +34,27 @@ Es gibt nicht *das eine* Vibe-Coding-Werkzeug. Wähle den Weg, der zu dir passt:
 
 ## Weg 0 – Ohne Installation (Chat-KI im Browser)
 
-Der niedrigschwelligste Einstieg. Du brauchst nur einen Browser und einen kostenlosen Zugang zu
-einer Chat-KI:
+Der niedrigschwelligste Einstieg. Du brauchst nur einen Browser und einen Zugang zu einer Chat-KI.
 
-- **ChatGPT** – <https://chat.openai.com> (ab 13 Jahren, mit Elternzustimmung)
+**In der Schule: AIS.chat** – der KI-Chat für Schulen (früher *telli*):
+
+- **Für Lehrkräfte kostenlos**, finanziert aus dem DigitalPakt Schule; das Land legt ein
+  monatliches Nutzungsbudget fest.
+- **Anmeldung mit dem Schulzugang** über VIDIS – du arbeitest pseudonymisiert.
+- In den meisten Bundesländern verfügbar; freigeschaltet wird über die Schulleitung. In einigen
+  Ländern (z. B. NRW) auch für Schülerinnen und Schüler, in Hessen ist vorher ein
+  Kompetenznachweis nötig. Was bei dir gilt, steht im Schulportal deines Landes.
+- Adresse: <https://ais-chat.schule>
+
+**Privat oder außerhalb der Schule** gehen auch andere Chat-KIs:
+
+- **ChatGPT** – <https://chatgpt.com> (ab 13 Jahren, mit Elternzustimmung)
 - **Claude** – <https://claude.ai> (ab 18 Jahren)
 - **Gemini** – <https://gemini.google.com>
+
+> 💡 **Tipp:** Code-Aufträge verbrauchen mehr vom Nutzungsbudget als kurze Fragen. Lieber einen
+> klaren, vollständigen Auftrag stellen (siehe [Prompt-Vorlage](../material/prompt-vorlage.md))
+> als viele kleine.
 
 **So gehst du vor:**
 
@@ -50,8 +65,8 @@ einer Chat-KI:
    <https://playcode.io> einfügen und sofort sehen.
 4. Klappt etwas nicht? Beschreibe das Problem im Chat – die KI schickt dir eine neue Version.
 
-> 🎓 **Für Lehrkräfte:** Weg 0 ist ideal für jüngere Klassen und für eine Frontal-Demo. Beachtet
-> die **Altersgrenzen** der Anbieter und gebt **keine personenbezogenen Daten** ein. Details in
+> 🎓 **Für Lehrkräfte:** Weg 0 ist ideal für jüngere Klassen und für eine Frontal-Demo. Im
+> Unterricht ist **AIS.chat** die erste Wahl. Bei anderen Anbietern beachtet die **Altersgrenzen** und gebt **keine personenbezogenen Daten** ein. Details in
 > [Modul 6](06-sicherheit-datenschutz.md).
 
 Der Rest dieses Moduls richtet **opencode** ein – ein KI-Werkzeug direkt im Terminal, das deine
@@ -73,11 +88,18 @@ entstehen soll – opencode legt die Dateien an und ändert sie selbstständig. 
 
 ### opencode installieren
 
+> ℹ️ Dieser Kurs nutzt **opencode 2** (Stand November 2026). Ältere Anleitungen mit
+> `opencode.ai/install` oder `npm install -g opencode-ai` installieren noch die Version 1.
+
 **macOS / Linux** – ein Befehl, kopieren und ins Terminal einfügen:
 
 ```bash
-curl -fsSL https://opencode.ai/install | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 ```
+
+Alternative am Mac mit Homebrew: `brew install anomalyco/tap/opencode-v2`. Wer gar kein Terminal
+mag, findet auf [opencode.ai](https://opencode.ai) auch eine **Desktop-App** für macOS, Windows
+und Linux.
 
 Danach das **Terminal neu starten** (schließen und neu öffnen).
 
@@ -92,8 +114,8 @@ Danach das **Terminal neu starten** (schließen und neu öffnen).
 >
 > Hintergrund: opencode wird in den Ordner `~/.opencode/bin` installiert. Damit das Terminal
 > den Befehl findet, muss dieser Ordner im sogenannten PATH stehen. Das Installationsskript
-> versucht das automatisch einzutragen – auf manchen Macs (z. B. wenn die Datei `~/.zshrc`
-> noch nicht existiert) klappt das aber nicht. Die zwei Zeilen tragen den Pfad dauerhaft nach.
+> trägt ihn normalerweise selbst in die Datei `~/.zshrc` ein (unter Linux meist `~/.bashrc`).
+> Klappt das nicht, tragen die zwei Zeilen den Pfad dauerhaft nach.
 
 **Windows – Variante 1 (empfohlen für eigene Geräte mit Admin-Rechten)**
 
@@ -111,7 +133,7 @@ Gerät (auf einem eigenen Laptop hast du die in der Regel).
 3. **Terminal schließen und wieder als Administrator öffnen** (damit Node erkannt wird).
 4. **opencode installieren:**
    ```powershell
-   npm install -g opencode-ai
+   npm install -g @opencode/cli
    ```
 
 > 🪄 **Noch einfacher – das Helfer-Skript:** Statt der Schritte 2–4 kannst du das fertige Skript
@@ -131,8 +153,10 @@ Nur nötig, wenn du lieber in einer Linux-Umgebung arbeitest. Aufwändiger (Neus
 2. `wsl --install` ausführen, PC neu starten (Ubuntu wird automatisch eingerichtet).
 3. Im WSL-Terminal dann den macOS/Linux-Befehl von oben ausführen.
 
-> 💡 **PowerShell-Version?** Auf Windows 11 ist die vorinstallierte PowerShell aktuell genug –
-> du musst **nichts** nachrüsten. Wichtig ist nur, das Terminal **als Administrator** zu starten.
+> 💡 **PowerShell-Version?** Wichtig ist vor allem, das Terminal **als Administrator** zu starten.
+> Bricht `npm install -g` trotzdem mit `EPERM` ab, liegt es oft an der alten vorinstallierten
+> Windows PowerShell 5.1. Dann **PowerShell 7** installieren (`winget install Microsoft.PowerShell`)
+> und den Befehl dort wiederholen – das Helfer-Skript erledigt das automatisch.
 
 ### Installation prüfen
 
@@ -144,9 +168,10 @@ Erscheint eine Versionsnummer, hat es geklappt. ✅
 
 ---
 
-## Weg A – opencode + DeepSeek V4 Flash Free (empfohlen)
+## Weg A – opencode + DeepSeek V4.1 Flash Free (empfohlen)
 
-DeepSeek V4 Flash Free ist aktuell **kostenlos** über opencode nutzbar – ohne Zahlungsdaten.
+DeepSeek V4.1 Flash Free ist aktuell **kostenlos** über opencode nutzbar. In der Modell-Liste sind
+alle kostenlosen Modelle mit **„Free"** markiert.
 
 > ⚠️ **Datenschutz bei DeepSeek:** DeepSeek ist das Modell eines **chinesischen Anbieters** –
 > deine Eingaben werden auf dessen Servern außerhalb der EU verarbeitet. Gib daher **keine
@@ -160,13 +185,11 @@ DeepSeek V4 Flash Free ist aktuell **kostenlos** über opencode nutzbar – ohne
    ```bash
    opencode
    ```
-2. Im Programm `/connect` eingeben, Enter drücken.
-3. Mit den Pfeiltasten **OpenCode Zen** auswählen, Enter. Es öffnet sich der Browser mit
-   [opencode.ai/auth](https://opencode.ai/auth).
-4. **Konto erstellen** oder anmelden (E-Mail + Passwort genügen).
-5. **API-Key kopieren** (Button „Create API Key").
-6. Den API-Key in opencode einfügen (`Strg+V` / `Cmd+V`).
-7. `/models` eingeben, Enter → **DeepSeek V4 Flash Free** auswählen.
+2. Im Browser bei der [OpenCode-Konsole](https://opencode.ai/console) ein **Konto erstellen**
+   oder anmelden und einen **API-Key kopieren**.
+3. In opencode `/connect` eingeben, Enter drücken, den Anbieter **OpenCode** auswählen.
+4. Den API-Key einfügen (`Strg+V` / `Cmd+V`).
+5. `/models` eingeben, Enter → **DeepSeek V4.1 Flash Free** auswählen.
 
 **Fertig!** Wechsle in einen Projektordner und leg los:
 
@@ -175,8 +198,9 @@ mkdir ~/vibe-coding && cd ~/vibe-coding
 opencode
 ```
 
-> ⚠️ **Hinweis:** Das kostenlose Kontingent ist zeitlich begrenzt. Falls DeepSeek einmal nicht
-> verfügbar ist, nutze Weg B (Ollama) oder Weg 0 (Browser).
+> ⚠️ **Hinweis:** Welche Modelle kostenlos sind, ändert sich immer wieder. Falls DeepSeek einmal
+> nicht verfügbar ist, wähle unter `/models` ein anderes „Free"-Modell, nutze Weg B (Ollama) oder
+> Weg 0 (Browser).
 
 ---
 
@@ -201,32 +225,27 @@ Spezial-Hardware, ab etwa 4 GB freiem Arbeitsspeicher):
 ollama pull qwen2.5-coder:3b
 ```
 
-**Wichtig – 16k-Variante anlegen** (sonst bearbeitet opencode keine Dateien):
+**Wichtig – 16k-Variante anlegen** (sonst bearbeitet opencode keine Dateien). Dafür legst du eine
+Modell-Kopie mit größerem Kontextfenster an:
 
 ```bash
-ollama cp qwen2.5-coder:3b qwen2.5-coder:3b-16k
+printf 'FROM qwen2.5-coder:3b\nPARAMETER num_ctx 16384\n' > Modelfile
+ollama create qwen2.5-coder:3b-16k -f Modelfile
 ```
 
-**opencode mit Ollama verbinden** – lege im Projektordner eine Datei `opencode.json` an:
+Unter **Windows (PowerShell)** lauten die beiden Zeilen:
 
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (local)",
-      "options": { "baseURL": "http://localhost:11434/v1" },
-      "models": {
-        "qwen2.5-coder:3b-16k": { "name": "Qwen 2.5 Coder 3b (16k)" }
-      }
-    }
-  },
-  "model": "ollama/qwen2.5-coder:3b-16k"
-}
+```powershell
+Set-Content Modelfile "FROM qwen2.5-coder:3b`nPARAMETER num_ctx 16384"
+ollama create qwen2.5-coder:3b-16k -f Modelfile
 ```
 
-Starte dann `opencode` – es nutzt jetzt das lokale Modell.
+**opencode mit Ollama verbinden** – in opencode 2 passiert das **automatisch**: Läuft Ollama auf
+deinem Rechner, findet opencode die lokalen Modelle von selbst. Eine Konfigurationsdatei ist nicht
+mehr nötig. Starte `opencode`, tippe `/models` und wähle **qwen2.5-coder:3b-16k**.
+
+> Läuft Ollama nicht? Starte es mit `ollama serve` (bzw. die Ollama-App öffnen) und versuch es
+> erneut.
 
 > Wer einen Laptop mit **≥ 8 GB RAM** hat, kann das stärkere `qwen2.5-coder:7b` (bzw.
 > `...:7b-16k`) verwenden – bessere Ergebnisse, höherer Speicherbedarf.
@@ -237,9 +256,9 @@ Starte dann `opencode` – es nutzt jetzt das lokale Modell.
 
 ```text
 opencode        # Programm im Terminal starten
-/connect        # Modell-Anbieter verbinden (z. B. OpenCode Zen → DeepSeek V4)
+/connect        # Modell-Anbieter verbinden (z. B. OpenCode → DeepSeek V4.1 Flash Free)
 /models         # Modell auswählen
-/exit           # opencode beenden
+Strg+C          # opencode beenden
 ```
 
 Danach einfach lostippen, was entstehen soll. Für die Praxis-Module brauchst du außerdem oft
@@ -276,7 +295,8 @@ Wenn du „Hallo Vibe Coding!" auf blauem Grund siehst: **Dein Werkzeug läuft.*
 <summary>Lösung</summary>
 
 Weil das Modell ein ausreichend großes **Kontextfenster** braucht, um ganze Dateien zu lesen und
-zu bearbeiten. Mit zu kleinem Kontext „bearbeitet opencode keine Dateien".
+zu bearbeiten. Mit zu kleinem Kontext „bearbeitet opencode keine Dateien". Die Zeile
+`PARAMETER num_ctx 16384` im Modelfile stellt das Kontextfenster auf rund 16.000 Token.
 
 </details>
 

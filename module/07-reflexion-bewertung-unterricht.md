@@ -64,7 +64,7 @@ Lernende entwickeln ein kritisches Bewusstsein für Grenzen, Risiken und Ethik
 
 | Stufe | Fokus | Werkzeug | Dauer |
 |---|---|---|---|
-| **Einstieg** (ab Kl. 7) | Einfache Webseiten per Prompt → im Browser testen | Chat-KI (Weg 0) | 2–4 Doppelstunden |
+| **Einstieg** (ab Kl. 7) | Einfache Webseiten per Prompt → im Browser testen | AIS.chat bzw. Chat-KI (Weg 0) | 2–4 Doppelstunden |
 | **Aufbau** (ab Kl. 9) | Python-Skripte zur Automatisierung, Code erklären lassen | opencode / Chat-KI | 4–6 Doppelstunden |
 | **Vertiefung** (ab Kl. 10) | Eigene Projektidee umsetzen, kritisch dokumentieren | opencode / Cursor / Claude Code | Projekt (6–10 Wochen) |
 | **Oberstufe** (Kl. 11–13) | KI-Tools vergleichen, Sicherheits- & Ethik-Analyse | mehrere Tools | 2–4 Doppelstunden |
@@ -130,7 +130,7 @@ Präsentation). **Nicht** bewertet wird die technische Code-Qualität.
 <details>
 <summary>Lösung</summary>
 
-Mit der **Chat-KI im Browser (Weg 0)** – niedrigschwellig, keine Installation, Ergebnisse sofort
+Mit der **Chat-KI im Browser (Weg 0)**, in der Schule am besten AIS.chat – niedrigschwellig, keine Installation, Ergebnisse sofort
 im Browser sichtbar.
 
 </details>

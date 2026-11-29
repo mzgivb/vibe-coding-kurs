@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ================================================================
-# Installationsscript: opencode + DeepSeek V4 / Ollama
+# Installationsscript: opencode 2 + DeepSeek V4.1 / Ollama
 # Für: Linux Mint (getestet ab 21.x)
 # ================================================================
 set -euo pipefail
@@ -33,7 +33,7 @@ print_step "opencode installieren"
 if command -v opencode &>/dev/null; then
     print_ok "opencode bereits installiert ($(opencode --version))"
 else
-    curl -fsSL https://opencode.ai/install | bash
+    curl -fsSL https://opencode.ai/v2/install | bash
     print_ok "opencode installiert"
 fi
 
@@ -60,38 +60,12 @@ print_step "Lokales KI-Modell herunterladen (ca. 1,9 GB – bitte Geduld)"
 ollama pull qwen2.5-coder:3b
 print_ok "qwen2.5-coder:3b heruntergeladen"
 
-ollama cp qwen2.5-coder:3b qwen2.5-coder:3b-16k 2>/dev/null || true
+MODELFILE="$(mktemp)"
+printf 'FROM qwen2.5-coder:3b\nPARAMETER num_ctx 16384\n' > "$MODELFILE"
+ollama create qwen2.5-coder:3b-16k -f "$MODELFILE"
+rm -f "$MODELFILE"
 print_ok "16k-Kontext-Variante angelegt (qwen2.5-coder:3b-16k)"
-
-# ----- opencode-Konfiguration anlegen ---------------------------------------
-CONFIG_DIR="$HOME/.config/opencode"
-CONFIG_FILE="$CONFIG_DIR/opencode.jsonc"
-mkdir -p "$CONFIG_DIR"
-
-if [ ! -f "$CONFIG_FILE" ]; then
-    cat > "$CONFIG_FILE" << 'EOF'
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (local)",
-      "options": {
-        "baseURL": "http://localhost:11434/v1"
-      },
-      "models": {
-        "qwen2.5-coder:3b-16k": {
-          "name": "Qwen 2.5 Coder 3b (16k)"
-        }
-      }
-    }
-  }
-}
-EOF
-    print_ok "opencode-Konfiguration angelegt: $CONFIG_FILE"
-else
-    print_info "opencode-Konfiguration existiert bereits – übersprungen"
-fi
+print_info "opencode 2 findet Ollama automatisch – eine Konfigurationsdatei ist nicht nötig"
 
 # ----- MindGraph Notes installieren (Live-Demo-App) -------------------------
 print_step "MindGraph Notes installieren (Demo-App für die Fortbildung)"
@@ -122,15 +96,13 @@ echo ''
 echo "  3. opencode starten:"
 echo "     opencode"
 echo ''
-echo -e "${YELLOW}DeepSeek V4 Flash Free (empfohlen – Cloud, kein lokales Modell nötig):${NC}"
+echo -e "${YELLOW}DeepSeek V4.1 Flash Free (empfohlen – Cloud, kein lokales Modell nötig):${NC}"
 echo ''
+echo "  Im Browser: opencode.ai/console → Konto anlegen → API-Key kopieren"
 echo "  In opencode nach dem Start:"
-echo "    /connect"
-echo "    → OpenCode Zen auswählen"
-echo "    → Browser öffnet sich: opencode.ai/auth"
-echo "    → Registrieren, API-Key kopieren"
-echo "    → In opencode einfügen"
-echo "    → /models → DeepSeek V4 Flash Free auswählen"
+echo "    /connect → OpenCode auswählen → API-Key einfügen"
+echo "    /models → DeepSeek V4.1 Flash Free auswählen"
+echo "    Beenden mit Strg+C"
 echo ''
 echo -e "${YELLOW}Live-Demo-App MindGraph Notes:${NC}"
 echo ''
@@ -144,5 +116,5 @@ echo "  opencode starten und Ollama-Modell auswählen:"
 echo "    /models → qwen2.5-coder:3b-16k"
 echo ''
 echo '============================================================'
-echo -e "  ${GREEN}Alles bereit für die Fortbildung am 23.06.2026!${NC}"
+echo -e "  ${GREEN}Alles bereit für den Vibe-Coding-Kurs!${NC}"
 echo '============================================================'

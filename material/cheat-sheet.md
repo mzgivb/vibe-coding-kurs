@@ -62,32 +62,34 @@ Halte die Struktur übersichtlich. Baue keine unnötige Komplexität ein.
 
 | Weg | Was | Internet | Kosten |
 |---|---|---|---|
-| **0** | Chat-KI im Browser (ChatGPT/Claude/Gemini) | ja | kostenlos |
-| **A** | opencode + DeepSeek V4 Flash Free (Cloud) | ja | kostenlos* |
+| **0** | AIS.chat im Browser (privat auch ChatGPT, Claude, Gemini) | ja | für Lehrkräfte kostenlos |
+| **A** | opencode + DeepSeek V4.1 Flash Free (Cloud) | ja | kostenlos* |
 | **B** | opencode + Ollama (lokal) | nein | kostenlos |
 
-\* Free-Kontingent zeitlich begrenzt.
+\* Welche Modelle kostenlos sind, ändert sich – in `/models` mit „Free" markiert.
 
-> ⚠️ **Datenschutz:** DeepSeek (Weg A) = **chinesischer Anbieter**, ChatGPT/Claude/Gemini =
+> ⚠️ **Datenschutz:** In der Schule **AIS.chat** nutzen (pseudonymisierte Anmeldung über den
+> Schulzugang). DeepSeek (Weg A) = **chinesischer Anbieter**, ChatGPT/Claude/Gemini =
 > US-Anbieter – nirgendwo personenbezogene Daten eingeben. **Sensible Daten → nur Weg B**
 > (Ollama, lokal).
 
-**opencode-Befehle:** `opencode` (starten) · `/connect` (Anbieter) · `/models` (Modell) · `/exit`
+**opencode-Befehle:** `opencode` (starten) · `/connect` (Anbieter) · `/models` (Modell) · `Strg+C` (beenden)
 
 ---
 
-## opencode installieren (Kurzfassung)
+## opencode 2 installieren (Kurzfassung)
 
 | System | Befehl(e) |
 |---|---|
-| **macOS / Linux** | `curl -fsSL https://opencode.ai/install \| bash` |
-| **Windows 11** | Terminal **als Administrator**, dann: `winget install OpenJS.NodeJS.LTS` → Terminal neu öffnen → `npm install -g opencode-ai` |
+| **macOS / Linux** | `curl -fsSL https://opencode.ai/v2/install \| bash` |
+| **Windows 11** | Terminal **als Administrator**, dann: `winget install OpenJS.NodeJS.LTS` → Terminal neu öffnen → `npm install -g @opencode/cli` |
 
 Danach **Terminal neu öffnen** und prüfen: `opencode --version` (Versionsnummer = ✅).
 
 > ⚠️ **Windows-Stolperstein:** Das Terminal **muss als Administrator** laufen
 > (Start → „Terminal" → Rechtsklick → „Als Administrator ausführen"), sonst bricht die
-> Installation mit `EPERM` ab. Eine PowerShell-Aktualisierung ist auf Win 11 **nicht** nötig.
+> Installation mit `EPERM` ab. Hilft das nicht, PowerShell 7 verwenden
+> (`winget install Microsoft.PowerShell`).
 > Fertiges Helfer-Skript: [material/install-opencode-windows.ps1](install-opencode-windows.ps1).
 
 ---
